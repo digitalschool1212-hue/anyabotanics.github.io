@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aanya Botanics | Conscious Indian Skincare</title>
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;1,700&family=Poppins:wght@300;400;500&display=swap">
+
+    <style>
+        :root {
+            --bg: #fdfaf7;       /* Creamy Off-white */
+            --accent-soft: #f4e8e1; /* Sand/Beige */
+            --accent-deep: #d9b8a6; /* Muted Terracotta */
+            --text: #2d2d2d;
+            --white: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 400; }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #f1ece8;
+        }
+
+        .logo { 
+            font-size: 1.6rem; 
+            letter-spacing: 4px; 
+            text-transform: uppercase; 
+            cursor: pointer; 
+            font-weight: 700;
+        }
+
+        .nav-links { list-style: none; display: flex; }
+        .nav-links li { margin-left: 2.5rem; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .nav-links a:hover { color: var(--accent-deep); }
+
+        /* Single Page Switching */
+        .page-content { display: none; min-height: 80vh; }
+        .page-content.active { display: block; animation: fadeInUp 0.8s ease; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), 
+                        url('https://images.unsplash.com/photo-1612817288484-6f916006741a?auto=format&fit=crop&q=80&w=1400') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 { font-size: 4rem; margin-bottom: 0.5rem; }
+        .hero p { font-size: 1.2rem; letter-spacing: 2px; }
+
+        .section { padding: 6rem 10%; text-align: center; }
+        .section-title { margin-bottom: 3rem; font-size: 2.5rem; }
+
+        /* Products Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            padding-bottom: 1.5rem;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-soft);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+        }
+
+        .card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .card h3 { margin: 1.5rem 0 0.5rem; font-size: 1.4rem; }
+        .price { font-weight: 600; color: #888; font-size: 1.1rem; }
+
+        /* Contact Form */
+        form { max-width: 600px; margin: 0 auto; text-align: left; }
+        .form-group { margin-bottom: 1.5rem; }
+        input, textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 1px solid #e0e0e0;
+            background: var(--white);
+            font-family: inherit;
+            border-radius: 8px;
+        }
+        .btn {
+            background: var(--accent-deep);
+            color: var(--white);
+            padding: 1rem 3rem;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            width: 100%;
+            transition: var(--transition);
+        }
+        .btn:hover { background: #c49a83; }
+
+        footer { background: var(--white); padding: 3rem; text-align: center; border-top: 1px solid #f1ece8; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.5rem; }
+            .section { padding: 4rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="showPage('home')">AANYA</div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('about')">Our Story</a></li>
+            <li><a onclick="showPage('products')">Shop</a></li>
+            <li><a onclick="showPage('tips')">The Journal</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main id="home" class="page-content active">
+        <header class="hero">
+            <h1>Aanya Botanics</h1>
+            <p>RITUALS FOR RADIANT SKIN</p>
+        </header>
+        <section class="section">
+            <h2 class="section-title">Rooted in Tradition</h2>
+            <p style="max-width: 800px; margin: 0 auto; font-size: 1.1rem;">
+                Aanya brings you the perfect harmony of ancient botanical wisdom and modern dermatological science. 
+                Experience skincare that doesn't just sit on the surface, but heals from within.
+            </p>
+        </section>
+    </main>
+
+    <main id="about" class="page-content">
+        <section class="section">
+            <h2 class="section-title">The Aanya Story</h2>
+            <div style="max-width: 750px; margin: 0 auto; text-align: left;">
+                <p>Born in the heart of India, Aanya Botanics was created to reclaim the power of local ingredients like Saffron, Turmeric, and Sandalwood. We noticed the market was filled with "quick fixes," so we decided to build a brand focused on the long-term health of your skin barrier.</p>
+                <br>
+                <p>Every bottle is a promise of purity—free from parabens, sulfates, and synthetic fragrances. Just raw, potent, and effective botanical care.</p>
+            </div>
+        </section>
+    </main>
+
+    <main id="products" class="page-content">
+        <section class="section">
+            <h2 class="section-title">Curated Essentials</h2>
+            <div class="grid">
+                <div class="card">
+                    <img src="https://m.media-amazon.com/images/I/81l-n2lJjwL._AC_UF1000,1000_QL80_.jpg" alt="Face Wash">
+                    <h3>Neem & Basil Cleanser</h3>
+                    <p class="price">₹749</p>
+                </div>
+                <div class="card">
+                    <img src="https://theayurvedaco.us/cdn/shop/files/705514810809-1_4a3ea209-a6a2-4d9d-b6cc-57c379e1be36.jpg?v=1718175528" alt="Serum">
+                    <h3>24K Kumkumadi Glow Oil</h3>
+                    <p class="price">₹1,299</p>
+                </div>
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMDcPtCiPo-i-QCGeuIwWx07oNfw77iythDA&s" alt="Moisturizer">
+                    <h3>Saffron Infused Moisturizer</h3>
+                    <p class="price">₹899</p>
+                </div>
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEde_bN8govSu1GLOvr2ReXkwZcxnflDctDQ&s" alt="Sunscreen">
+                    <h3>Invisible Dewy Sunscreen</h3>
+                    <p class="price">₹650</p>
+                </div>
+                <div class="card">
+                    <img src="https://82e.com/cdn/shop/files/Rose_Boost_1.png?v=1738325654" alt="Eye Cream">
+                    <h3>Coffee & Rose Eye Gel</h3>
+                    <p class="price">₹525</p>
+                </div>
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0gOC4OLU4RBeBXxd_7d5hzOTQmB7CZXsfhw&s" alt="Face Mask">
+                    <h3>Sandalwood Brightening Ubtan</h3>
+                    <p class="price">₹450</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="tips" class="page-content">
+        <section class="section">
+            <h2 class="section-title">The Skincare Journal</h2>
+            <div class="grid">
+                <div class="card" style="padding: 2rem;">
+                    <h3>Sun Protection in the Tropics</h3>
+                    <p>India's UV index is often high. Re-apply your SPF every 3 hours, even if you are indoors near a window.</p>
+                </div>
+                <div class="card" style="padding: 2rem;">
+                    <h3>The Magic of Ubtan</h3>
+                    <p>Weekly exfoliation with traditional Ubtan ingredients helps remove tan and brings back natural luster.</p>
+                </div>
+                <div class="card" style="padding: 2rem;">
+                    <h3>Internal Hydration</h3>
+                    <p>Skincare starts from the inside. Eat seasonal fruits like watermelon or mango to keep your skin plump and hydrated.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="contact" class="page-content">
+        <section class="section">
+            <h2 class="section-title">Get in Touch</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="5" placeholder="Tell us about your skin concerns..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Aanya Botanics India. Crafted with love in Mumbai.</p>
+    </footer>
+
+    <script>
+        // Navigation Control
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(p => p.classList.remove('active'));
+
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Greetings! We have received your message and will get back to you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
